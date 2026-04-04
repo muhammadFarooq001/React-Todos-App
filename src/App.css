@@ -1,38 +1,135 @@
-.App {
-  text-align: center;
+:root {
+  --bg-1: #fff9f0;
+  --bg-2: #e8f5ff;
+  --panel: #ffffffcc;
+  --panel-strong: #ffffff;
+  --ink-1: #17212f;
+  --ink-2: #4b5d72;
+  --brand: #0f8f8f;
+  --brand-2: #f4a261;
+  --danger: #cc3d4a;
+  --line: #d7e2ea;
+  --shadow-lg: 0 18px 45px rgba(17, 37, 62, 0.16);
+  --shadow-md: 0 10px 24px rgba(17, 37, 62, 0.1);
+  --radius-lg: 22px;
+  --radius-md: 14px;
 }
 
-.App-logo {
-  height: 40vmin;
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink-1);
+  background:
+    radial-gradient(circle at 12% 12%, #ffe6c7 0%, transparent 33%),
+    radial-gradient(circle at 88% 6%, #cdeeff 0%, transparent 30%),
+    linear-gradient(150deg, var(--bg-1), var(--bg-2));
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
   pointer-events: none;
+  background-image: linear-gradient(rgba(19, 54, 85, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(19, 54, 85, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(circle at 50% 20%, black 30%, transparent 82%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.app-shell {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.app-main {
+  flex: 1;
+  width: min(1140px, 92vw);
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
 }
 
-@keyframes App-logo-spin {
+.logout-btn,
+.primary-btn,
+.secondary-btn,
+.danger-btn {
+  border: 0;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+
+.logout-btn:hover,
+.primary-btn:hover,
+.secondary-btn:hover,
+.danger-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #294862;
+}
+
+.field-input {
+  width: 100%;
+  border: 1px solid #cad7e3;
+  border-radius: 12px;
+  padding: 0.74rem 0.85rem;
+  font-size: 0.97rem;
+  outline: 0;
+  transition: 200ms ease;
+  background: var(--panel-strong);
+}
+
+.field-input:focus {
+  border-color: #67a7c8;
+  box-shadow: 0 0 0 4px rgba(103, 167, 200, 0.2);
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 0.76rem 1rem;
+  color: #fff;
+  background: linear-gradient(120deg, #0f8f8f, #f4a261);
+  box-shadow: var(--shadow-md);
+}
+
+.reveal-up {
+  animation: fadeUp 480ms ease both;
+}
+
+.delay-1 {
+  animation-delay: 120ms;
+}
+
+@keyframes fadeUp {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(14px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .app-main {
+    width: min(1140px, 94vw);
+    padding-top: 1.3rem;
   }
 }

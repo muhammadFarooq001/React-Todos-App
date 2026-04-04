@@ -1,0 +1,21 @@
+.add-panel {
+  padding: 1.4rem;
+  background: var(--panel);
+  border: 1px solid rgba(20, 65, 102, 0.11);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.add-panel-head {
+  margin-bottom: 1rem;
+}
+
+.add-panel-head h2 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.add-panel-head p {
+  margin-top: 0.4rem;
+  color: var(--ink-2);
+}

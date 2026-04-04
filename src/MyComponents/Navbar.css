@@ -1,0 +1,81 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+  background: rgba(248, 252, 255, 0.86);
+  border-bottom: 1px solid rgba(21, 64, 102, 0.12);
+}
+
+.topbar-inner {
+  width: min(1140px, 92vw);
+  margin: 0 auto;
+  min-height: 74px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(145deg, #0f8f8f, #f4a261);
+}
+
+.brand-title {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  letter-spacing: 0.2px;
+  font-size: 1.15rem;
+}
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.topbar-link {
+  color: #274057;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  transition: 200ms ease;
+}
+
+.topbar-link:hover,
+.topbar-link.active {
+  color: #0a2f4b;
+  background: rgba(15, 143, 143, 0.14);
+}
+
+.logout-btn {
+  padding: 0.55rem 0.9rem;
+  background: #e7eef5;
+  color: #18334d;
+}
+
+@media (max-width: 760px) {
+  .topbar-inner {
+    min-height: 66px;
+  }
+
+  .brand-title {
+    font-size: 1rem;
+  }
+}

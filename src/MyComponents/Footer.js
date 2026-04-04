@@ -1,27 +1,16 @@
 import React from "react";
+import "./Footer.css";
 
 function Footer() {
   return (
-    <footer style={{ background: "#111", color: "#f5f5f5", padding: "40px 20px" }}>
-      <div style={{
-        maxWidth: "1200px",
-        margin: "0 auto",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        gap: "30px"
-      }}>
-        <h2 style={{ margin: 0, fontSize: "1.8rem", color: "#ffd700" }}>
-          Our Location
-        </h2>
+    <footer className="site-footer">
+      <div className="site-footer-inner">
+        <div className="footer-head">
+          <h2>Visit Us</h2>
+          <p>Khalid Bin Waleed Hostel location</p>
+        </div>
 
-        <div style={{
-          width: "100%",
-          maxWidth: "800px",
-          borderRadius: "15px",
-          overflow: "hidden",
-          boxShadow: "0 8px 20px rgba(0,0,0,0.5)"
-        }}>
+        <div className="map-shell">
           <iframe
             src="https://www.google.com/maps?q=31.57311,74.30981&z=16&output=embed"
             width="100%"
@@ -33,9 +22,7 @@ function Footer() {
           ></iframe>
         </div>
 
-        <p style={{ margin: 0, fontSize: "0.9rem", color: "#ccc" }}>
-          © 2026 My Website. All rights reserved.
-        </p>
+        <p className="copyright">© 2026 Taskflow Studio. All rights reserved.</p>
       </div>
     </footer>
   );

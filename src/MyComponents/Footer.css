@@ -1,0 +1,35 @@
+.site-footer {
+  margin-top: auto;
+  background: linear-gradient(180deg, #0f1f2f, #0b1622);
+  color: #e7f0f7;
+  padding: 2.2rem 0;
+}
+
+.site-footer-inner {
+  width: min(1140px, 92vw);
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.footer-head h2 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.footer-head p {
+  margin: 0.35rem 0 0;
+  color: #b9ccd9;
+}
+
+.map-shell {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 171, 189, 0.35);
+}
+
+.copyright {
+  margin: 0;
+  color: #aac0d0;
+  font-size: 0.9rem;
+}

@@ -1,54 +1,56 @@
 import React, { useState } from "react";
+import "./AddTodo.css";
 
 function AddTodo(props) {
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
 
-  const submit = () => {
-    if(!title || !description){
+  const submit = async () => {
+    if (!title || !description) {
       alert("Title and Description cannot be empty");
       return;
     }
-    props.onAdd(title, description);
+
+    await props.onAdd(title, description);
+
     setTitle("");
     setDescription("");
   };
 
   return (
-    <div className="container d-flex justify-content-center mt-5">
-      <div className="card p-4 shadow" style={{width:"400px"}}>
-        
-        <h2 className="text-center mb-4">Add a Todo</h2>
-
-        <div className="mb-3">
-          <label className="form-label">Todo Title</label>
-          <input
-            type="text"
-            className="form-control"
-            placeholder="Enter title"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-        </div>
-
-        <div className="mb-3">
-          <label className="form-label">Todo Description</label>
-          <input
-            type="text"
-            className="form-control"
-            placeholder="Enter description"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-          />
-        </div>
-
-        <button className="btn btn-primary w-100" onClick={submit}>
-          Add Todo
-        </button>
-
+    <section className="add-panel reveal-up" aria-label="Add todo form">
+      <div className="add-panel-head">
+        <h2>Create Task</h2>
+        <p>Capture priorities and keep momentum.</p>
       </div>
-    </div>
+
+      <div className="field-group">
+        <label className="field-label">Title</label>
+        <input
+          type="text"
+          className="field-input"
+          placeholder="Ship dashboard redesign"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+      </div>
+
+      <div className="field-group">
+        <label className="field-label">Description</label>
+        <input
+          type="text"
+          className="field-input"
+          placeholder="Detail what should be delivered"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+        />
+      </div>
+
+      <button className="primary-btn" onClick={submit}>
+        Add Task
+      </button>
+    </section>
   );
 }
 
